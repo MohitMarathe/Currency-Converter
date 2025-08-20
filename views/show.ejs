@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <meta charset="UTF-8">
+    <title><%= result.name %> - Pet Details</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            background: #f8f9fa;
+            margin: 0;
+            padding: 0;
+        }
+        .container {
+            max-width: 800px;
+            margin: 30px auto;
+            background: white;
+            padding: 20px;
+            border-radius: 10px;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.1);
+        }
+        img {
+            width: 100%;
+            max-height: 400px;
+            object-fit: cover;
+            border-radius: 10px;
+        }
+        h1 {
+            margin-top: 20px;
+            color: #333;
+        }
+        p {
+            font-size: 16px;
+            color: #555;
+            margin: 8px 0;
+        }
+        a {
+            display: inline-block;
+            margin-top: 15px;
+            padding: 10px 15px;
+            background: #007bff;
+            color: white;
+            text-decoration: none;
+            border-radius: 5px;
+        }
+        a:hover {
+            background: #0056b3;
+        }
+    </style>
+</head>
+<body>
+
+    <div class="container">
+        <img src="<%= result.image %>" alt="<%= result.name %>">
+        <h1><%= result.name %></h1>
+        <p><strong>Species:</strong> <%= result.species %></p>
+        <p><strong>Breed:</strong> <%= result.breed %></p>
+        <p><strong>Age:</strong> <%= result.age %> years</p>
+
+        <a href="/pet">⬅ Back to All Pets</a>
+        <a href="/pet/<%= result._id%>/edit ">update </a>
+      <form action="/pet/<%= result._id %>?_method=DELETE" method="POST" style="display:inline;">
+    <button type="submit" style="background:red;color:white;padding:8px 12px;border:none;border-radius:5px;cursor:pointer;">
+        🗑 Delete Pet
+    </button>
+</form>
+</body>
+</html>

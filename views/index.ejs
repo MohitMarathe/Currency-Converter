@@ -1,0 +1,98 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <meta charset="UTF-8">
+    <title>Pet Adoption</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            background: #f8f9fa;
+            margin: 0;
+            padding: 0;
+        }
+        h1 {
+            text-align: center;
+            margin-top: 20px;
+            color: #333;
+        }
+        .container {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: center;
+            gap: 20px;
+            padding: 20px;
+        }
+        .pet-card {
+            background: white;
+            border-radius: 10px;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.1);
+            overflow: hidden;
+            width: 250px;
+            text-align: center;
+            transition: transform 0.2s;
+        }
+        .pet-card:hover {
+            transform: scale(1.05);
+        }
+        .pet-card img {
+            width: 100%;
+            height: 200px;
+            object-fit: cover;
+        }
+        .pet-card h2 {
+            margin: 10px 0 5px;
+            font-size: 20px;
+            color: #444;
+        }
+        .pet-card p {
+            margin: 5px 0;
+            color: #666;
+            font-size: 14px;
+        }
+        #a{
+            display: inline-block;
+            margin-top: 15px;
+            padding: 10px 15px;
+            background: #007bff;
+            color: white;
+            text-decoration: none;
+            border-radius: 5px;
+        }
+        #a:hover {
+            background: #0056b3;
+        }
+        a{
+            text-decoration: none;
+        }
+    </style>
+</head>
+<body>
+    <h1>  
+         <div>
+         <a id="a" href="/pet/new">add pet</a>
+    </div></h1>
+    <h1>🐾 Pet Adoption Center</h1>
+
+    <div class="container">
+       <% for(res of result) {%>
+      <a href="/pet/<%= res._id%>">
+            <div class="pet-card">
+                <img src="<%= res.image %>" alt="<%= res.name %>">
+                <h2><%= res.name %></h2>
+                <p><strong>Species:</strong> <%= res.species %></p>
+                <p><strong>Breed:</strong> <%= res.breed %></p>
+                <p><strong>Age:</strong> <%= res.age %> years</p>
+            </div>
+            </a>
+        <% } %>
+
+    </div>
+ 
+
+</body>
+</html>
+
+
+
+
+
